@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPL Season 1 | Awards Dashboard</title>
+<style>
+:root{--bg:#090b10;--panel:#121722;--panel2:#191f2b;--gold:#e8bb50;--muted:#9aa4b4;--line:#293243;--text:#f4f5f7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#403014 0,#11131a 36%,#090b10 70%);color:var(--text);font-family:Inter,Arial,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:24px 16px 50px}.hero{padding:30px;border:1px solid #80652d;border-radius:20px;background:linear-gradient(120deg,#17170f,#30240d 60%,#111);color:#f9d66b;display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:0 15px 45px #0006}
+.eyebrow{font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(27px,5vw,48px);line-height:1.02;margin:12px 0 8px;font-weight:1000;letter-spacing:-1.5px}.season{font-size:13px;letter-spacing:4px;font-weight:900}.trophy{font-size:70px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tag{border:1px solid #80652d;border-radius:30px;padding:7px 11px;font-size:11px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat,.panel,.award{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px}.stat strong{display:block;font-size:28px;margin-top:6px}.gold{color:var(--gold)}
+h2{font-size:17px;margin:0 0 14px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 12px}.hint{font-size:11px;color:var(--muted)}
+.awards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.award{border-color:#70582a;background:linear-gradient(145deg,#171b24,#10131a)}.award .emoji{font-size:25px}.award h3{font-size:12px;color:var(--gold);margin:8px 0}.winner{font-size:16px;font-weight:800;min-height:22px}.points{font-size:11px;color:var(--muted);margin-top:5px}
+.panel{margin-top:16px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}label{font-size:11px;color:var(--muted);display:block}input,select{width:100%;background:#0d1119;color:var(--text);border:1px solid #303a4c;border-radius:8px;padding:10px;margin-top:5px;font-size:13px;min-width:0}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.5px;padding:12px 9px;border-bottom:1px solid var(--line)}td{padding:8px 9px;border-bottom:1px solid var(--line)}td input{width:65px;text-align:center;padding:8px;margin:0}.player{font-weight:800}.team{color:var(--muted);font-size:10px;margin-top:3px}
+button{border:0;border-radius:8px;padding:10px 14px;font-weight:800;font-size:12px;cursor:pointer}.primary{background:var(--gold);color:#17130a}.secondary{background:#202938;color:#f3f4f6;border:1px solid #39465a}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rank{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line);gap:10px}.rank:last-child{border:0}.rank-left{display:flex;align-items:center;gap:10px}.number{background:#252e3d;padding:6px 9px;border-radius:7px;font-weight:900}.rank-name{font-weight:800;font-size:13px}.rank-team{font-size:10px;color:var(--muted);margin-top:3px}
+.points-guide{display:grid;grid-template-columns:1fr 1fr;gap:10px}.guide-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.guide-row b{color:var(--gold);white-space:nowrap}
+footer{text-align:center;color:var(--gold);font-weight:900;letter-spacing:3px;font-size:12px;padding:28px 0 0}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.awards{grid-template-columns:repeat(2,1fr)}.hero{padding:22px}.trophy{font-size:48px}.points-guide{grid-template-columns:1fr}}
+@media(max-width:420px){.wrap{padding:14px 10px 35px}.controls{grid-template-columns:1fr}.award{padding:12px}.winner{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div><div class="eyebrow">OFFICIAL TOURNAMENT DASHBOARD</div><h1>KHAANSAAR<br>PREMIER LEAGUE</h1><div class="season">SEASON 01</div><div class="tags"><span class="tag">⚽ 5 TEAMS</span><span class="tag">👥 45 PLAYERS</span><span class="tag">🏅 4 AWARDS</span></div></div><div class="trophy">🏆</div></header>
+<div class="stats"><div class="stat"><small>TEAMS</small><strong>05</strong></div><div class="stat"><small>PLAYERS</small><strong>45</strong></div><div class="stat"><small>TOTAL GOALS</small><strong class="gold" id="totalGoals">0</strong></div><div class="stat"><small>STATS TRACKED</small><strong id="tracked">0</strong></div></div>
+<div class="section-head"><h2>🏅 Individual Awards</h2><span class="hint">LIVE LEADERBOARD</span></div>
+<div class="awards">
+<div class="award"><div class="emoji">⭐</div><h3>BEST PLAYER</h3><div class="winner" id="bestPlayer">Awaiting stats</div><div class="points" id="bestPlayerPts">0 points</div></div>
+<div class="award"><div class="emoji">🛡️</div><h3>BEST DEFENDER</h3><div class="winner" id="bestDefender">Awaiting stats</div><div class="points" id="bestDefenderPts">0 points</div></div>
+<div class="award"><div class="emoji">🧤</div><h3>BEST KEEPER</h3><div class="winner" id="bestKeeper">Awaiting stats</div><div class="points" id="bestKeeperPts">0 points</div></div>
+<div class="award"><div class="emoji">⚽</div><h3>TOP SCORER</h3><div class="winner" id="topScorer">Awaiting stats</div><div class="points" id="topScorerPts">0 goals</div></div>
+</div>
+<section class="panel"><div class="section-head" style="margin:0"><h2>📊 Player Statistics</h2><span class="hint">EDIT PLAYER STATS</span></div>
+<p class="hint">Enter cumulative totals for each player after every match. Rankings calculate automatically and save in this browser.</p>
+<div class="controls"><label>FILTER TEAM<select id="teamFilter"><option value="ALL">All teams</option></select></label><label>SEARCH PLAYER<input id="searchPlayer" placeholder="Type a player name..."></label></div>
+<div class="table-wrap"><table><thead><tr><th>PLAYER / TEAM</th><th>GOALS</th><th>ASSISTS</th><th>TACKLES</th><th>INTERCEPTIONS</th><th>BLOCKS</th><th>SAVES</th><th>CLEAN SHEETS</th><th>MVP</th></tr></thead><tbody id="playerRows"></tbody></table></div>
+<div class="actions"><button class="primary" id="exportCsv">⬇ Export CSV</button><button class="secondary" id="backup">⬇ Backup data</button><button class="secondary" id="importBtn">⬆ Import backup</button><input type="file" id="importFile" accept=".json" hidden><button class="secondary" id="resetStats">Reset all stats</button></div>
+<p class="hint">Tip: Download a backup regularly so you don't lose tournament records.</p></section>
+<section class="panel"><div class="section-head" style="margin:0"><h2>📈 Award Rankings</h2></div><label>SELECT AWARD<select id="rankingType"><option value="best">Best Player</option><option value="defender">Best Defender</option><option value="keeper">Best Keeper</option><option value="scorer">Top Scorer</option></select></label><div id="rankingList" style="margin-top:8px"></div></section>
+<section class="panel"><h2>📋 Points System</h2><div class="points-guide">
+<div><div class="guide-row"><span>Goals (Best Player)</span><b>+3 pts</b></div><div class="guide-row"><span>Assists</span><b>+2 pts</b></div><div class="guide-row"><span>MVP vote</span><b>+2 pts</b></div><div class="guide-row"><span>Tackles</span><b>+2 pts</b></div></div>
+<div><div class="guide-row"><span>Interceptions</span><b>+2 pts</b></div><div class="guide-row"><span>Blocks</span><b>+2 pts</b></div><div class="guide-row"><span>Keeper saves</span><b>+1 pt</b></div><div class="guide-row"><span>Clean sheet</span><b>+5 pts</b></div></div></div><p class="hint">Top Scorer is ranked by total goals. These are starter scoring rules; adjust them to your official KPL rules if needed.</p></section>
+<footer>PLAY • COMPETE • WIN<br><span style="font-size:10px;letter-spacing:1px;color:#9aa4b4">KHAANSAAR PREMIER LEAGUE · SEASON 1</span></footer>
+</div>
+<script>
+const teams={
+"ELITE WARRIORS":["Rayan 9A","Mijraz","Nazal","Anshad","Rafan","Ahad","Adnan m","Favaz","Ribil"],
+"ROYAL STRIKERS":["Shafin","Nihal","Afnan KC","Nishal","Sree Hari","Aslam","Aflah","Thanveer","Jijin"],
+"APEX WARRIORS":["Iban","Deekshit","Rashib","Basil","Pragush","Sharun","Alan","Fazal","Nihal kp"],
+"PHOENIX FC":["Farseen","Aman","Mirshad - 9C","Anandu","Amildas","Fouzaan","Nivin","Shahzaad","Falah"],
+"UNITED MAVERICKS":["Shahabas","Akshay KP","Abhirang","Athul","Adil","Hanan","Rishan","Rayan - 9D","Naveen"]};
+const fields=["goals","assists","tackles","interceptions","blocks","saves","clean","mvp"];
+const $=id=>document.getElementById(id);
+const fresh=()=>Object.entries(teams).flatMap(([team,names])=>names.map(name=>({name,team,goals:0,assists:0,tackles:0,interceptions:0,blocks:0,saves:0,clean:0,mvp:0})));
+let players=fresh();
+try{const saved=JSON.parse(localStorage.getItem("kpl_s1_stats"));if(Array.isArray(saved)&&saved.length===45)players=players.map(p=>({...p,...saved.find(s=>s.name===p.name&&s.team===p.team)}));}catch(e){}
+Object.keys(teams).forEach(t=>{let o=document.createElement("option");o.value=t;o.textContent=t;$("teamFilter").append(o)});
+function score(p){return {best:p.goals*3+p.assists*2+p.mvp*2,defender:(p.tackles+p.interceptions+p.blocks)*2,keeper:p.saves+p.clean*5,scorer:p.goals}}
+function sorted(type){return [...players].sort((a,b)=>score(b)[type]-score(a)[type]||a.name.localeCompare(b.name))}
+function save(){localStorage.setItem("kpl_s1_stats",JSON.stringify(players))}
+function renderRows(){let filter=$("teamFilter").value,q=$("searchPlayer").value.toLowerCase(),body=$("playerRows");body.innerHTML="";
+players.forEach((p,i)=>{if((filter!=="ALL"&&p.team!==filter)||!p.name.toLowerCase().includes(q))return;
+let tr=document.createElement("tr"),first=document.createElement("td");first.innerHTML='<div class="player"></div><div class="team"></div>';first.children[0].textContent=p.name;first.children[1].textContent=p.team;tr.append(first);
+fields.forEach(f=>{let td=document.createElement("td"),inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="1";inp.value=p[f];inp.setAttribute("aria-label",p.name+" "+f);inp.addEventListener("change",()=>{p[f]=Math.max(0,Math.floor(Number(inp.value)||0));save();render()});td.append(inp);tr.append(td)});body.append(tr)})}
+function renderAwards(){let defs=[["best","bestPlayer","bestPlayerPts","points"],["defender","bestDefender","bestDefenderPts","points"],["keeper","bestKeeper","bestKeeperPts","points"],["scorer","topScorer","topScorerPts","goals"]];
+defs.forEach(([type,nid,pid,unit])=>{let p=sorted(type)[0],v=score(p)[type];$(nid).textContent=v?p.name:"Awaiting stats";$(pid).textContent=v?v+" "+unit:"0 "+unit});
+$("totalGoals").textContent=players.reduce((s,p)=>s+p.goals,0);$("tracked").textContent=players.filter(p=>fields.some(f=>p[f]>0)).length}
+function renderRanking(){let type=$("rankingType").value,box=$("rankingList");box.innerHTML="";sorted(type).slice(0,10).forEach((p,i)=>{let row=document.createElement("div");row.className="rank";let left=document.createElement("div");left.className="rank-left";let n=document.createElement("span");n.className="number";n.textContent=i+1;let d=document.createElement("div"),name=document.createElement("div"),team=document.createElement("div");name.className="rank-name";name.textContent=p.name;team.className="rank-team";team.textContent=p.team;d.append(name,team);left.append(n,d);let val=document.createElement("b");val.className="gold";val.textContent=score(p)[type]+(type==="scorer"?" goals":" pts");row.append(left,val);box.append(row)})}
+function render(){renderRows();renderAwards();renderRanking()}
+$("teamFilter").addEventListener("change",renderRows);$("searchPlayer").addEventListener("input",renderRows);$("rankingType").addEventListener("change",renderRanking);
+$("resetStats").addEventListener("click",()=>{if(confirm("Reset all statistics for all 45 players?")){players=fresh();save();render()}});
+$("exportCsv").addEventListener("click",()=>{let rows=[["Team","Player",...fields,"Best Player Points","Defender Points","Keeper Points"]];players.forEach(p=>{let s=score(p);rows.push([p.team,p.name,...fields.map(f=>p[f]),s.best,s.defender,s.keeper])});let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");download("KPL_Season_1_Stats.csv",csv,"text/csv")});
+$("backup").addEventListener("click",()=>download("KPL_Season_1_Backup.json",JSON.stringify(players,null,2),"application/json"));
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data)||data.length!==45)throw Error();players=players.map(p=>({...p,...data.find(x=>x.name===p.name&&x.team===p.team)}));fields.forEach(f=>players.forEach(p=>p[f]=Math.max(0,Math.floor(Number(p[f])||0))));save();render();alert("Backup imported successfully.")}catch(err){alert("That backup file is not valid for this KPL sheet.")}e.target.value=""});
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+render();
+</script>
+</body></html>
